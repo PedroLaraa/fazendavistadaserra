@@ -1,5 +1,4 @@
 {
-  "$comentario": "Gerado por scripts/gerar-headers.mjs a partir de config/cabecalhos.mjs. Não edite à mão.",
   "trailingSlash": true,
   "headers": [
     {
