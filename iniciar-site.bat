@@ -47,7 +47,7 @@ echo.
 echo Abrindo http://localhost:3000 no navegador.
 echo Para parar o site, feche esta janela.
 echo.
-start "" /b cmd /c "timeout /t 2 /nobreak >nul & start "" http://localhost:3000"
+start "" /min cmd /c "timeout /t 3 /nobreak >nul & start http://localhost:3000"
 call npm start
 goto fim
 
