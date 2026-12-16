@@ -11,6 +11,12 @@ login nem chave secreta.
 
 Requisitos: Node.js 20.9 ou mais novo (testado com 22) e npm.
 
+**Jeito rápido:** dê dois cliques em `iniciar-site.bat` (Windows) ou `iniciar-site.command`
+(Mac), ou rode `./iniciar-site.sh` (Linux). O script confere o Node.js, instala as
+dependências na primeira vez, gera o site e abre http://localhost:3000 no navegador.
+
+Passo a passo manual:
+
 ```bash
 npm ci                          # instala as dependências exatas do package-lock.json
 cp .env.example .env.local      # variáveis de ambiente (veja abaixo)
