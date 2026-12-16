@@ -269,6 +269,7 @@ button { font: inherit; }
 .contato-texto { display: grid; gap: var(--e-3); justify-items: start; }
 .contato-texto p { font-size: var(--t-2); max-width: 44ch; }
 .contato-info { display: grid; gap: var(--e-3); }
+.contato-info a { display: inline-flex; align-items: center; min-height: 44px; }
 .contato-info h3 { font-family: var(--f-texto); font-size: var(--t-1); font-weight: 700; }
 
 /* Rodapé */
