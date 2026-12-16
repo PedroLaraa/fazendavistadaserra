@@ -1,0 +1,103 @@
+{
+  "exemplo-aniversario": {
+    "largura": 1200,
+    "altura": 1600,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "0c159a8d"
+  },
+  "exemplo-area-verde": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "3a7216b5"
+  },
+  "exemplo-casamento": {
+    "largura": 1200,
+    "altura": 1600,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "39631b1b"
+  },
+  "exemplo-estacionamento": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "83513031"
+  },
+  "exemplo-mesa-posta": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "f3c11e15"
+  },
+  "exemplo-pista": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "c2e23f02"
+  },
+  "exemplo-por-do-sol": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "3cec65fb"
+  },
+  "exemplo-salao": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "2c4cc6a5"
+  },
+  "exemplo-varanda": {
+    "largura": 1600,
+    "altura": 1200,
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "ce8e6fe0"
+  },
+  "exemplo-vista": {
+    "largura": 2400,
+    "altura": 1350,
+    "larguras": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "hash": "dd6ab9f5"
+  }
+}
