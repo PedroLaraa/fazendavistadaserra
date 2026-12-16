@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 export default function Inicio() {
   return (
     <>
-      <Seo titulo={`${site.nome} | Espaço para eventos em ${site.cidade}`} descricao={site.descricaoSeo} caminho="/" />
+      <Seo titulo={`${site.nome} | Eventos e hospedagem em ${site.cidade}`} descricao={site.descricaoSeo} caminho="/" />
       <Cabecalho />
       <main id="conteudo" tabIndex={-1}>
         <Abertura />

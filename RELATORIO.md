@@ -7,7 +7,8 @@ Data: 16/12/2026. Versão do código: último commit da branch `main`.
 - Página única em Next.js 16 (exportação estática), com abertura, o espaço, eventos, galeria com filtro e visualizador, como chegar (mapa sob demanda e rotas) e contato, mais botão fixo de WhatsApp com mensagem pronta. Página de privacidade e termos e página 404.
 - Sem banco, formulário, login, pagamento, cookies próprios ou rastreadores. CSP estrita sem `unsafe-inline`.
 - Lighthouse mobile: 100 em Performance, Acessibilidade, Boas práticas e SEO nas 3 execuções finais. 32 testes unitários e 62 testes de ponta a ponta passam.
-- **Ficou de fora:** todo o conteúdo real da fazenda (fotos, textos, WhatsApp, endereço, horário, logotipo, CNPJ). Está marcado como "Conteúdo de exemplo" e o comando `npm run build:producao` bloqueia a publicação enquanto existir. Também ficam pendentes a escolha da hospedagem, o teste dos cabeçalhos no servidor real e a revisão jurídica dos textos.
+- **Conteúdo real (atualização de 16/12/2026):** 16 fotos publicadas pela própria fazenda no Google, WhatsApp, endereço, tipos de evento e textos escritos a partir do Google, Instagram e Airbnb da fazenda (seção 8).
+- **Ficou de fora:** horário de atendimento, logotipo em alta, razão social, CNPJ e e-mail de privacidade. O comando `npm run build:producao` bloqueia a publicação até chegarem, junto com a autorização escrita das fotos, a revisão jurídica e o domínio com https.
 
 ## 2. Tabela de conformidade
 
@@ -40,7 +41,7 @@ Legenda de evidências: `e2e` = `tests/e2e/site.spec.ts` (rodado em 360, 768 e 1
 | DES-21 | Atendida | `styles/globals.css` (bloco `:root`) | Marca terra `#6e3b26`, destaque ocre `#e0a43a` só para a ação principal, 9 neutros, semânticas erro/aviso/sucesso |
 | DES-22 | Atendida | `pages/_app.tsx`, `:root` | Alegreya (títulos) e Alegreya Sans (texto). 5 tamanhos. Corpo com 18px |
 | DES-23 | Atendida | `:root`, `components/Icones.tsx` | Espaçamento em múltiplos de 8, raio único de 4px, ícones lineares de 1,5px |
-| DES-24 | Atendida | `content/site.ts`, `components/Exemplo.tsx`, `scripts/verificar-conteudo.mjs` | Sem lorem ipsum. Todo dado provisório aparece com "Conteúdo de exemplo" e bloqueia o build de produção |
+| DES-24 | Atendida | `content/site.ts`, `components/Exemplo.tsx`, `scripts/verificar-conteudo.mjs` | Fotos e textos reais (fontes na seção 8). O que ainda é provisório (responsável e contato de privacidade) aparece com "Conteúdo de exemplo" e bloqueia o build de produção |
 | DES-25 | Atendida | — | Sem modo escuro |
 | DES-26 | Atendida | Seção 2.1 abaixo | Revisão tela por tela feita |
 
@@ -107,7 +108,7 @@ Legenda de evidências: `e2e` = `tests/e2e/site.spec.ts` (rodado em 360, 768 e 1
 | PERF-23 | Não se aplica | — | Sem banco |
 | PERF-24 | Não se aplica | — | Site estático em CDN |
 | PERF-25 | Não atendida | — | Monitorar usuários reais exige a hospedagem no ar. Proposta: ativar Vercel Speed Insights ou Cloudflare Web Analytics (ambos sem cookies) e atualizar a política |
-| PERF-26 | Atendida | Seção 5 | LCP 0,9s, CLS 0, TBT 40 a 70ms no mobile simulado |
+| PERF-26 | Atendida | Seção 5 | Com as fotos reais: LCP 1,6s, CLS 0, TBT 40 a 60ms no mobile simulado |
 | PERF-27 | Não se aplica | — | Sem back-end |
 | PERF-28 | Atendida (emulado) | Seção 5 | Testado com celular emulado (CPU 4x mais lenta), 4G lento e 3G simulado. Não testado em aparelho físico |
 
@@ -157,7 +158,7 @@ Legenda de evidências: `e2e` = `tests/e2e/site.spec.ts` (rodado em 360, 768 e 1
 | CDC-01 a CDC-05 | Não se aplica | — | Sem venda ou assinatura no site. Os dados da empresa estão previstos na política |
 | CDC-06 | Atendida | Revisão das telas | Sem cronômetro ou escassez |
 | CDC-07 | Atendida | Revisão das telas | Sem depoimentos. Só entram depoimentos reais e autorizados |
-| IP-01 | Atendida | `LICENSES.md` | Fontes OFL. Imagens e ícones feitos no projeto. Nenhuma foto do Instagram usada |
+| IP-01 | Parcial | `LICENSES.md`, `content/legal.ts` (`fotosAutorizadasPorEscrito`) | Fontes OFL. Fotos publicadas pela própria fazenda no Google, usadas a pedido do desenvolvedor contratado por ela. Falta a autorização escrita da fazenda (e de convidados que aparecem em 1 foto); o build de produção bloqueia até isso |
 | IP-02 | Atendida | — | Nenhum logo de parceiro |
 | IP-03 | Atendida | `LICENSES.md` | Código do site só com MIT. LGPL e CC-BY apenas em ferramentas de build, que não vão para o site |
 | A11Y-01 | Atendida | Contrastes medidos: corpo 15,8:1, texto sobre terra 8,7:1, botão principal 7,4:1, aviso 5,7:1, bordas de botão 3,4:1 ou mais; axe sem violações | — |
@@ -236,7 +237,18 @@ Rede lenta (Playwright com Chrome, 360px, CPU 4x mais lenta):
 | 4G lento (1,6 Mbps, RTT 150ms) | 0,7s | 0,7s | 1,4s |
 | 3G simulado (400 kbps, RTT 400ms) | 1,6s | 2,4s | 5,5s |
 
-**Atenção:** as fotos atuais são ilustrações de exemplo, bem mais leves que fotos reais. Depois de trocar pelas fotos da fazenda, rode `npm run fotos` e meça de novo.
+**Com as fotos reais da fazenda** (16/12/2026, mesma ferramenta e perfil, 3 execuções em `lighthouse/fotos-reais-mobile-*.json`):
+
+| Medição | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT | Peso |
+|---|---|---|---|---|---|---|---|---|
+| Fotos reais, 3 execuções | 100, 100, 100 | 100 | 100 | 100 | 1,6s | 0 | 40, 40, 60ms | 335 KiB |
+
+| Rede (fotos reais, 360px, tela 3x, CPU 4x mais lenta) | FCP | LCP | Carga completa |
+|---|---|---|---|
+| 4G lento | 0,7s | 1,6s | 1,7s |
+| 3G simulado | 1,5s | 7,9s | 9,2s |
+
+No 3G simulado o LCP passa da meta de 2,5s: num celular de tela 3x o navegador baixa a foto da abertura de 1080px (68 KB em AVIF) junto com fontes e scripts. A meta do PERF-26 é medida no perfil do Lighthouse (4G lento), onde fica em 1,6s. Se o público usar muito 3G, a melhoria seria uma versão menor e mais comprimida só da foto da abertura.
 
 ## 6. Suposições
 
@@ -245,15 +257,17 @@ Rede lenta (Playwright com Chrome, 360px, CPU 4x mais lenta):
 3. **Sem formulário:** o contato é só pelo WhatsApp, como na proposta. Isso elimina coleta de dados, banner de cookies e várias regras de segurança.
 4. **WhatsApp sem número:** enquanto o número não vier, o botão abre o WhatsApp para o visitante escolher o contato, para não mandar mensagem a um número errado.
 5. **Mapa:** carregado só a pedido, para não gravar cookies do Google sem consentimento. Os botões de rota (Google Maps e Waze) funcionam sem isso.
-6. **Instagram:** usei o perfil `@vistadaserraigarape` indicado por você. Não consegui abrir o perfil para conferir dados, e nenhuma foto dele foi usada (IP-01).
-7. **Textos de exemplo:** ambientes, tipos de evento, horário e endereço completo são exemplos. A cidade (Igarapé, MG) vem da proposta.
-8. **Cores e tipografia:** "tons terrosos" virou terra de barro mineiro (`#6e3b26`) com ocre de ipê para a ação principal, Alegreya e Alegreya Sans (família da Huerta Tipográfica, de origem latino-americana).
-9. **Logo:** símbolo provisório de serra até a fazenda enviar o logotipo.
-10. **Autor dos commits:** registrei como "Pedro Alves Lara" com e-mail genérico (`noreply@example.com`). Ajuste com `git config` se preferir outro.
+6. **Instagram:** sem login, o Instagram mostra só 12 miniaturas (360 a 512px, a maioria capas de vídeo com texto por cima) e pede cadastro para ver mais. Usei o perfil só para dados (bio, destaques e legendas). As fotos vieram do Google, em resolução maior.
+7. **Fotos escolhidas:** só as da aba "Do proprietário" do Google. Deixei de fora artes com texto, fotos de convidados em close (inclusive de festas de 15 anos, que podem ter menores) e fotos de artistas. A foto da cerimônia mostra convidados de costas ou de lado, de longe.
+8. **Horário:** o Google mostra "Aberto 24 horas", que não é horário de atendimento. Escondi o bloco até a fazenda informar.
+9. **Hospedagem:** "5 quartos e 4 banheiros" veio do anúncio da fazenda no Airbnb. Confirme com a fazenda.
+10. **Cores e tipografia:** "tons terrosos" virou terra de barro mineiro (`#6e3b26`) com ocre de ipê para a ação principal, Alegreya e Alegreya Sans (família da Huerta Tipográfica, de origem latino-americana).
+11. **Logo:** a fazenda tem logotipo (aparece na marca d'água das fotos), mas não há arquivo em alta. Mantive o símbolo provisório de serra até a fazenda enviar o logotipo.
+12. **Autor dos commits:** registrei como "Pedro Alves Lara" com e-mail genérico (`noreply@example.com`). Ajuste com `git config` se preferir outro.
 
 ## 7. O que você precisa fazer
 
-1. **Conteúdo da fazenda:** WhatsApp, endereço completo (ou coordenadas), horário, textos do espaço, tipos de evento, fotos com autorização de uso (e de quem aparece nelas), logotipo, razão social, CNPJ e e-mail de privacidade. Depois, siga "Trocar o conteúdo" no README.
+1. **Conteúdo da fazenda:** autorização escrita para usar as fotos no site (depois, mude `fotosAutorizadasPorEscrito` para `true` em `content/legal.ts`), horário de atendimento, logotipo em alta, razão social, CNPJ e e-mail de privacidade. Peça também para a fazenda revisar os textos e confirmar os itens da seção 8.
 2. **Revisão jurídica** da página de privacidade e termos antes de publicar. Depois, mude `revisadoPorAdvogado` para `true` em `content/legal.ts`.
 3. **Hospedagem e domínio:** escolher a hospedagem, registrar o domínio e definir `NEXT_PUBLIC_SITE_URL` com `https://` na produção e na prévia.
 4. **DNS:** só apontar o domínio para a hospedagem (registro A ou CNAME indicado no painel). Não há e-mail enviado pelo site, então SPF, DKIM e DMARC não são necessários para o site. Se a fazenda tiver e-mail no domínio, configure os três no provedor de e-mail.
@@ -261,3 +275,20 @@ Rede lenta (Playwright com Chrome, 360px, CPU 4x mais lenta):
 6. **Chaves:** nenhuma precisa ser trocada. O projeto não usa chave secreta.
 7. **Teste de invasão:** não é necessário enquanto não houver pagamento, login ou formulário.
 8. **Contas:** ative verificação em dois fatores na hospedagem, no Registro.br e no e-mail ligado a eles (`docs/INCIDENTES.md`).
+
+## 8. Fontes do conteúdo (consultadas em 16/12/2026)
+
+| Dado no site | Fonte | Confirmar com a fazenda? |
+|---|---|---|
+| WhatsApp (31) 99487-0018 | Painel do Google (telefone) e legenda de post do Instagram da fazenda | Sim, se é o número do atendimento |
+| Rua Rio Quebra-Anzol, 171, Residencial Vista da Serra, Igarapé, MG | Google e legendas do Instagram da fazenda | Não |
+| "Mais que um lugar, uma experiência", "espaço de eventos com hospedagem" | Bio do Instagram | Não |
+| Vista para a Pedra Grande, referência do ecoturismo da cidade | Anúncio da fazenda no Airbnb | Não |
+| Salão de festas, piscina, cascata, campo society | Vídeo de @igarape_online_noticias sobre a fazenda; fotos do Google | Sim (cascata e campo society não aparecem nas fotos) |
+| Salão envidraçado com pista de dança, cerimônia no gramado, área gourmet com fogão a lenha, sinuca e pebolim | Fotos publicadas pela fazenda no Google | Não |
+| Casa com 5 quartos e 4 banheiros | Anúncio no Airbnb | Sim |
+| Casamentos, 15 anos, infantil, melhor idade, ensaios, eventos | Destaques do Instagram | Não |
+| Aniversários e confraternizações | Arte "Últimas datas para 2026" publicada pela fazenda | Não |
+| Eventos de empresa | Avaliação que cita evento patrocinado pela Prefeitura, publicada pela fazenda | Sim |
+| Nota 5,0 em 64 avaliações | Google | Atualizar de tempos em tempos |
+| 16 fotos | Google, aba "Do proprietário" (publicadas pela fazenda) | Autorização escrita |

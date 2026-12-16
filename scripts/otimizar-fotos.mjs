@@ -34,7 +34,8 @@ for (const arquivo of arquivos) {
     return girada ? { width: m.height, height: m.width } : { width: m.width, height: m.height };
   });
   const larguras = LARGURAS.filter((l) => l <= width);
-  if (larguras.length === 0) larguras.push(width);
+  // Inclui a largura original quando ela fica entre dois tamanhos (ex.: foto de 1080px).
+  if (larguras.length === 0 || (larguras.at(-1) < width && width < LARGURAS.at(-1))) larguras.push(width);
   for (const l of larguras) {
     const redimensionada = imagem.clone().resize({ width: l });
     await redimensionada.clone().avif({ quality: 50, effort: 4 }).toFile(path.join(DESTINO, `${nome}-${l}-${hash}.avif`));

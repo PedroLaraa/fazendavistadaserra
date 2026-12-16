@@ -20,15 +20,25 @@ export function Contato() {
               <p>{telefone}</p>
             </div>
           )}
-          <div>
-            <h3>Horário de atendimento</h3>
-            <Exemplo ativo={site.horario.exemplo} />
-            <ul>
-              {site.horario.itens.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          </div>
+          {site.horario && (
+            <div>
+              <h3>Horário de atendimento</h3>
+              <Exemplo ativo={site.horario.exemplo} />
+              <ul>
+                {site.horario.itens.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {site.avaliacaoGoogle && (
+            <div>
+              <h3>Avaliação no Google</h3>
+              <p>
+                Nota {site.avaliacaoGoogle.nota} em {site.avaliacaoGoogle.total} avaliações ({site.avaliacaoGoogle.consultadoEm})
+              </p>
+            </div>
+          )}
           {site.instagram && (
             <div>
               <h3>Instagram</h3>

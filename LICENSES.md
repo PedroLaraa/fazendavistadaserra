@@ -13,13 +13,13 @@ A OFL não exige atribuição na página.
 
 | Arquivo | Origem | Licença |
 |---|---|---|
-| `fotos-originais/exemplo-*.jpg` e `public/fotos/exemplo-*` | Geradas por `scripts/gerar-fotos-exemplo.mjs` neste projeto | Próprias do projeto. São provisórias e devem ser trocadas pelas fotos reais |
+| `fotos-originais/*.jpg` e `public/fotos/*` (16 fotos) | Publicadas pela Fazenda Vista da Serra no próprio perfil do Google (aba "Do proprietário"), baixadas em 16/12/2026 | Da fazenda. **Uso no site depende de autorização escrita da fazenda** (pendente). A foto `cerimonia-ao-ar-livre` mostra convidados de longe: a fazenda deve confirmar que tem autorização deles |
 | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.jpg` | Geradas por `scripts/gerar-icones.mjs` | Próprias do projeto. Provisórias até a fazenda enviar o logotipo |
 | Ícones de interface (`components/Icones.tsx`) | Desenhados neste projeto | Próprios do projeto |
 
-**Fotos reais da fazenda:** só entram com autorização escrita da fazenda e, se aparecerem
-pessoas, com autorização de uso de imagem delas. Não copie fotos do Instagram da fazenda
-sem essa autorização. Registre aqui o autor de cada foto quando chegarem.
+**Fotos:** guarde a autorização escrita da fazenda junto com o contrato. Fotos de avaliações
+de clientes no Google (que não são da fazenda) não foram usadas. Se a fazenda souber o nome
+do fotógrafo de alguma foto, registre aqui e dê o crédito se ele pedir.
 
 ## Dependências
 

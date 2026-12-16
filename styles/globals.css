@@ -171,7 +171,7 @@ button { font: inherit; }
 .abertura-grade { display: grid; }
 .abertura-foto { position: relative; background: var(--n-200); }
 .abertura-foto picture { display: block; height: 100%; }
-.abertura-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+.abertura-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .abertura-texto { padding: var(--e-6) var(--e-3) var(--e-8); display: grid; gap: var(--e-3); align-content: center; }
 .abertura h1 { font-size: var(--t-5); }
 .abertura-sub { font-size: var(--t-2); max-width: 32ch; }

@@ -6,4 +6,10 @@ export const legal = {
   versao: "1.0",
   atualizadoEm: "16/12/2026",
   revisadoPorAdvogado: false,
+  /**
+   * As fotos vieram do perfil da fazenda no Google (publicadas pelo proprietário).
+   * Mude para true só depois de a fazenda autorizar por escrito o uso no site,
+   * inclusive das fotos em que aparecem convidados (IP-01).
+   */
+  fotosAutorizadasPorEscrito: false,
 };

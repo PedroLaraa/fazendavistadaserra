@@ -59,8 +59,8 @@ e mude para `exemplo: false`.
 
 ### Trocar as fotos
 
-1. Apague as fotos `exemplo-*` de `fotos-originais/`.
-2. Coloque as fotos reais (JPG, PNG ou WebP, de preferência com 1800px ou mais de largura).
+1. Apague de `fotos-originais/` as fotos que vão sair.
+2. Coloque as fotos novas (JPG, PNG ou WebP, de preferência com 1800px ou mais de largura).
 3. Rode `npm run fotos`. O script gera AVIF e WebP em 4 larguras, remove os metadados
    (inclusive localização GPS) e grava `content/fotos.gerado.json`.
 4. Em `content/site.ts`, liste cada foto em `fotos` com o nome do arquivo (sem extensão,

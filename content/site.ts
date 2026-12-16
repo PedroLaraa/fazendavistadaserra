@@ -24,73 +24,94 @@ export interface Bloco<T> {
   itens: T;
 }
 
+/*
+ * Fontes dos dados (consultadas em 16/12/2026):
+ * - Perfil da fazenda no Google (endereço, telefone, nota e fotos publicadas pelo proprietário)
+ * - Instagram @vistadaserraigarape (bio, destaques e posts: WhatsApp, endereço, tipos de evento)
+ * - Anúncio da fazenda no Airbnb (vista para a Pedra Grande, 5 quartos e 4 banheiros)
+ * - Reportagem em vídeo do perfil @igarape_online_noticias (cascata, campo society, salão de festas)
+ * Detalhes em RELATORIO.md, seção "Fontes do conteúdo".
+ */
 export const site = {
   nome: "Fazenda Vista da Serra",
   cidade: "Igarapé, MG",
   descricaoSeo:
-    "Espaço para eventos em Igarapé, MG. Veja fotos dos ambientes, os tipos de evento e consulte datas pelo WhatsApp.",
+    "Espaço de eventos com hospedagem em Igarapé, MG, com vista para a Pedra Grande. Casamentos, 15 anos, aniversários e confraternizações. Consulte datas pelo WhatsApp.",
 
-  /**
-   * WhatsApp da fazenda, só dígitos com DDI e DDD (ex.: "5531999999999").
-   * Enquanto for null, o botão abre o WhatsApp para o visitante escolher o
-   * contato, sem mandar mensagem a um número desconhecido.
-   */
-  whatsapp: null as string | null,
+  /** WhatsApp da fazenda, com DDI e DDD. Aceita qualquer formato. */
+  whatsapp: "5531994870018" as string | null,
   mensagemWhatsapp:
     "Olá! Vi o site da Fazenda Vista da Serra e gostaria de consultar datas para um evento.",
 
-  /** Horário de atendimento. */
-  horario: {
-    exemplo: true,
-    itens: ["Segunda a sexta, das 9h às 18h", "Sábado, das 9h às 12h"],
-  } as Bloco<string[]>,
+  /** Horário de atendimento. null esconde o bloco (a fazenda ainda não informou). */
+  horario: null as Bloco<string[]> | null,
 
-  /** Perfil do Instagram, sem @ (ex.: "fazendavistadaserra"). null esconde o link. */
+  /** Avaliação pública no Google. Atualize os números e a data quando mudar. */
+  avaliacaoGoogle: { nota: "5,0", total: 64, consultadoEm: "dezembro de 2026" } as {
+    nota: string;
+    total: number;
+    consultadoEm: string;
+  } | null,
+
+  /** Perfil do Instagram, sem @. null esconde o link. */
   instagram: "vistadaserraigarape" as string | null,
 
   endereco: {
-    exemplo: true,
-    /** Linha exibida na página. */
-    linhas: ["Endereço completo a confirmar", "Igarapé, MG"],
-    /** Texto usado para buscar no mapa e nas rotas. Troque pelo endereço completo ou coordenadas. */
-    buscaMapa: "Igarapé, MG",
+    exemplo: false,
+    linhas: ["Rua Rio Quebra-Anzol, 171", "Residencial Vista da Serra", "Igarapé, MG"],
+    buscaMapa: "Rua Rio Quebra-Anzol, 171, Residencial Vista da Serra, Igarapé - MG",
   },
 
   espaco: {
-    exemplo: true,
+    exemplo: false,
     texto: [
-      "Texto de exemplo. Aqui entra a apresentação da fazenda: a vista para a serra, o clima do lugar e o que torna o espaço bom para celebrar.",
-      "Peça à fazenda duas ou três frases sobre a história do lugar e sobre a estrutura disponível.",
+      "Mais que um lugar, uma experiência. A Fazenda Vista da Serra é um espaço de eventos com hospedagem em Igarapé, cercado de natureza e com vista para a Pedra Grande, referência do ecoturismo da cidade.",
+      "A estrutura reúne salão de festas, área para cerimônia ao ar livre, piscina, área gourmet e lazer. A casa também recebe hóspedes, para quem quer chegar antes ou ficar depois da festa.",
     ],
     ambientes: [
-      { nome: "Salão de festas", detalhe: "Capacidade a confirmar" },
-      { nome: "Área verde com vista para a serra", detalhe: "Para cerimônias ao ar livre" },
-      { nome: "Cozinha de apoio", detalhe: "Para o bufê contratado" },
-      { nome: "Estacionamento", detalhe: "Número de vagas a confirmar" },
+      { nome: "Salão de festas", detalhe: "Envidraçado, com pista de dança" },
+      { nome: "Cerimônia ao ar livre", detalhe: "No gramado, com a serra ao fundo" },
+      { nome: "Piscina com deck e cascata", detalhe: "Com vista para a mata e as montanhas" },
+      { nome: "Área gourmet", detalhe: "Churrasqueira, forno e fogão a lenha" },
+      { nome: "Lazer", detalhe: "Campo society, sinuca e pebolim" },
+      { nome: "Hospedagem", detalhe: "Casa com 5 quartos e 4 banheiros" },
     ],
   },
 
   eventos: {
-    exemplo: true,
-    itens: ["Casamentos", "Aniversários", "Formaturas", "Eventos de empresa", "Batizados e almoços em família"],
+    exemplo: false,
+    itens: [
+      "Casamentos",
+      "Festas de 15 anos",
+      "Aniversários e festas infantis",
+      "Confraternizações e eventos de empresa",
+      "Encontros da melhor idade",
+      "Ensaios fotográficos",
+    ],
   } as Bloco<string[]>,
 
   hero: {
-    arquivo: "exemplo-vista",
-    alt: "Foto de exemplo: vista da serra a partir da fazenda (substituir pela foto real)",
-    exemplo: true,
+    arquivo: "piscina-pedra-grande",
+    alt: "Piscina com deck de madeira e guarda-sóis, com a serra e a Pedra Grande ao fundo",
+    exemplo: false,
   },
 
   fotos: [
-    { arquivo: "exemplo-salao", alt: "Foto de exemplo: salão de festas (substituir)", categoria: "ambientes", exemplo: true },
-    { arquivo: "exemplo-area-verde", alt: "Foto de exemplo: área verde (substituir)", categoria: "ambientes", exemplo: true },
-    { arquivo: "exemplo-casamento", alt: "Foto de exemplo: cerimônia de casamento (substituir)", categoria: "eventos", exemplo: true },
-    { arquivo: "exemplo-varanda", alt: "Foto de exemplo: varanda da sede (substituir)", categoria: "ambientes", exemplo: true },
-    { arquivo: "exemplo-mesa-posta", alt: "Foto de exemplo: mesa posta para festa (substituir)", categoria: "eventos", exemplo: true },
-    { arquivo: "exemplo-por-do-sol", alt: "Foto de exemplo: pôr do sol na serra (substituir)", categoria: "ambientes", exemplo: true },
-    { arquivo: "exemplo-aniversario", alt: "Foto de exemplo: festa de aniversário (substituir)", categoria: "eventos", exemplo: true },
-    { arquivo: "exemplo-estacionamento", alt: "Foto de exemplo: entrada e estacionamento (substituir)", categoria: "ambientes", exemplo: true },
-    { arquivo: "exemplo-pista", alt: "Foto de exemplo: pista de dança (substituir)", categoria: "eventos", exemplo: true },
+    { arquivo: "piscina-entardecer", alt: "Piscina iluminada ao entardecer, com a casa principal e palmeiras ao fundo", categoria: "ambientes", exemplo: false },
+    { arquivo: "cerimonia-ao-ar-livre", alt: "Cerimônia ao ar livre: convidados sentados dos dois lados do corredor, com a serra ao fundo", categoria: "eventos", exemplo: false },
+    { arquivo: "vista-aerea", alt: "Vista aérea da casa principal e da piscina, cercadas pela mata", categoria: "ambientes", exemplo: false },
+    { arquivo: "decoracao-de-festa", alt: "Mesa do bolo com flores e luminárias de palha, montada para uma festa", categoria: "eventos", exemplo: false },
+    { arquivo: "varanda-coberta", alt: "Varanda coberta com mesa comprida de madeira, bancos e cadeira suspensa", categoria: "ambientes", exemplo: false },
+    { arquivo: "fogao-a-lenha", alt: "Área gourmet com churrasqueira, forno e fogão a lenha de tijolos, de frente para o gramado", categoria: "ambientes", exemplo: false },
+    { arquivo: "piscina-deck", alt: "Piscina com deck de madeira e vista para a mata e as montanhas", categoria: "ambientes", exemplo: false },
+    { arquivo: "mesa-posta", alt: "Mesa posta com pratos, guardanapos e arranjo de flores para um evento", categoria: "eventos", exemplo: false },
+    { arquivo: "entrada", alt: "Portão de entrada com a placa da fazenda iluminada ao anoitecer", categoria: "ambientes", exemplo: false },
+    { arquivo: "area-coberta", alt: "Área coberta ampla com mesas, aberta para o jardim", categoria: "ambientes", exemplo: false },
+    { arquivo: "area-gourmet", alt: "Mesa redonda de madeira na área gourmet, ao lado da churrasqueira", categoria: "ambientes", exemplo: false },
+    { arquivo: "sala", alt: "Sala com pé-direito alto e janelas de vidro do chão ao teto, com vista para a piscina", categoria: "ambientes", exemplo: false },
+    { arquivo: "sinuca", alt: "Mesa de sinuca na área coberta", categoria: "ambientes", exemplo: false },
+    { arquivo: "quarto", alt: "Quarto da hospedagem com camas e armário", categoria: "ambientes", exemplo: false },
+    { arquivo: "caminho-jardim", alt: "Caminho de pedra entre o gramado, com a serra ao fundo", categoria: "ambientes", exemplo: false },
   ] as FotoInfo[],
 
   /** Contato para assuntos de privacidade (LGPD-10). */

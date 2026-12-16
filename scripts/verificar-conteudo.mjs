@@ -15,6 +15,7 @@ function varrer(valor, caminho) {
 }
 varrer(site, "site");
 if (!site.whatsapp) pendencias.push("site.whatsapp está vazio (número da fazenda)");
+if (!legal.fotosAutorizadasPorEscrito) pendencias.push("legal.fotosAutorizadasPorEscrito é false (autorização escrita da fazenda para usar as fotos)");
 if (!legal.revisadoPorAdvogado) pendencias.push("legal.revisadoPorAdvogado é false (revisão jurídica dos textos)");
 const url = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 if (!url.startsWith("https://")) pendencias.push("NEXT_PUBLIC_SITE_URL precisa usar https:// em produção");

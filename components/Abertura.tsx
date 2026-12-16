@@ -19,7 +19,7 @@ export function Abertura() {
         </div>
         <div className="abertura-texto">
           <h1 id="titulo-abertura">{site.nome}</h1>
-          <p className="abertura-sub">Espaço para eventos em {site.cidade}, com vista para a serra.</p>
+          <p className="abertura-sub">Espaço de eventos com hospedagem em {site.cidade}, cercado de natureza e com vista para a serra.</p>
           <div className="abertura-acoes" data-cta-abertura>
             <BotaoWhatsapp />
             <a className="botao botao-secundario" href="#galeria">
